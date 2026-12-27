@@ -170,16 +170,16 @@ $("#grid").addEventListener("click", e => {
   $("#send").textContent = "Отправить выбор Ксюше";
   $("#bar").classList.add("up");
 });
-// Выбор приходит Ксюше письмом через FormSubmit (адрес почты скрыт кодом). Если не вышло — меню «Поделиться» или копирование.
-const ENDPOINT = "";
+// Выбор приходит Ксюше письмом через Web3Forms (ключ публичный по их правилам, адрес почты в коде не виден).
+// Если не вышло — меню «Поделиться» или копирование.
+const ENDPOINT = "https://api.web3forms.com/submit", KEY = "d8192dc6-33d7-4f00-98f4-9c3b3fb08769";
 async function notify(text) {
-  if (!ENDPOINT) return false;
   const s = SHOWS.find(x => x.id === pick.show);
   try {
     const r = await fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({_subject: "Мама выбрала спектакль: " + s.title, "Спектакль": s.title + " (" + s.by + ")", "Когда": label(pick.date) + ", " + pick.time, "Где": s.place, "Сообщение": text, _template: "table", _captcha: "false"})});
+      body: JSON.stringify({access_key: KEY, subject: "Мама выбрала спектакль: " + s.title, from_name: "Сайт для мамы", "Спектакль": s.title + " (" + s.by + ")", "Когда": label(pick.date) + ", " + pick.time, "Где": s.place, message: text})});
     const j = await r.json().catch(() => ({}));
-    return r.ok && String(j.success) === "true";
+    return r.ok && j.success === true;
   } catch (e) { return false; }
 }
 $("#send").addEventListener("click", async () => {
