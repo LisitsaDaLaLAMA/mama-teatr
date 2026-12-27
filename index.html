@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мама, с Новым годом</title>
+<meta name="claude:search" content="Новогодняя открытка-сайт с подарком: вечер в театре на выбор. Четыре спектакля с афишами, описанием и датами-кнопками: выбираешь спектакль и день и одной кнопкой отправляешь выбор. Тёмно-бордовый театральный занавес и падающий снег. Похоже на электронную открытку или приглашение.">
+<meta property="og:title" content="Мама, с Новым годом!">
+<meta property="og:description" content="Мой подарок — вечер в театре. Выбери спектакль и удобный день.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wine:#4a0a17;--velvet:#7d1228;--ink:#2d1018;--cream:#fff8f2;--gold:#f2d3a6;--muted:#7c5560;--accent:#b81f3a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(#5c0c1d,#3a0812 40%,#2a050d);color:#fbe9e6;font:17px/1.55 Manrope,"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+canvas#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+a{color:var(--accent);font-weight:700}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{position:relative;text-align:center;padding:max(56px,calc(env(safe-area-inset-top) + 40px)) clamp(54px,15vw,200px) 70px;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 30%,#a3233b 0%,#6d0f22 55%,#4a0a17 100%)}
+.hero svg.cur{position:absolute;top:0;height:100%;width:clamp(48px,14vw,190px)}
+.hero svg.l{left:0}.hero svg.r{right:0;transform:scaleX(-1)}
+.val{position:absolute;inset:0 0 auto 0;height:34px;background:repeating-radial-gradient(circle at 50% -6px,#5a0a19 0 26px,transparent 27px) 0 0/56px 34px repeat-x;opacity:.95}
+.hero .in{position:relative;z-index:6;max-width:620px;margin:0 auto}
+.hero p.k{font-weight:700;color:var(--gold);margin:0 0 14px;font-size:16px}
+.hero h1{font-style:italic;font-weight:700;font-size:clamp(46px,11vw,78px);color:#fff7ef}
+.hero .lead{font-size:clamp(18px,4.4vw,21px);line-height:1.5;margin:20px 0 28px;color:#ffe9e4}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 30px;border-radius:99px;border:0;background:var(--gold);color:var(--ink);font-weight:800;font-size:18px;box-shadow:0 6px 0 #c49a66;text-decoration:none}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #c49a66}
+main{position:relative;z-index:6;max-width:1100px;margin:0 auto;padding:36px max(4vw,16px) 140px}
+main>h2{font-style:italic;font-size:clamp(32px,7vw,46px);color:#fff7ef;text-align:center}
+main>p.sub{text-align:center;color:#f3cfd3;margin:10px auto 28px;max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px}
+.show{background:var(--cream);color:var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:box-shadow .2s, transform .2s}
+.show.on{box-shadow:0 0 0 4px var(--gold),0 18px 40px rgba(0,0,0,.45)}
+.show img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#3a0812}
+.body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.show h3{font-size:29px;font-weight:600;color:#5a0a1c}
+.by{font-weight:700;color:var(--muted);font-size:15px;margin-top:4px}
+.rate{flex:none;text-align:center;background:#fde8e6;color:#8a1730;border-radius:16px;padding:6px 10px;font-weight:800;font-size:22px;line-height:1.1}
+.rate small{display:block;font-size:12px;font-weight:700;color:#9b6670}
+.show p{margin:0;font-size:16px;line-height:1.5}
+.place{font-size:15px;color:#5e3a44}
+.place b{color:var(--ink)}
+.days{display:grid;gap:8px;margin-top:4px}
+.day{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.day span{min-width:8.4em;font-weight:800;font-size:15px;color:#5a0a1c}
+.t{min-height:44px;min-width:76px;padding:8px 14px;border-radius:14px;border:2px solid #ecc9c9;background:#fff;color:var(--ink);font-weight:800;font-size:16px}
+.t[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.more{font-size:15px;margin-top:auto;padding-top:6px}
+.past{color:var(--muted);font-size:15px}
+.bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:10;width:min(680px,calc(100% - 24px));background:#fff8f2;color:var(--ink);border-radius:24px;padding:14px 14px 14px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.bar.up{transform:translate(-50%,0)}
+.bar .w{flex:1;font-size:15px;line-height:1.35}
+.bar .w b{display:block;font-size:17px;color:#5a0a1c}
+.send{flex:none;min-height:50px;padding:10px 20px;border-radius:99px;border:0;background:var(--accent);color:#fff;font-weight:800;font-size:16px}
+.note{font-size:14px;color:var(--muted);margin-top:4px}
+footer{position:relative;z-index:6;text-align:center;padding:10px 16px 60px}
+footer .sig{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(30px,7vw,40px);color:var(--gold)}
+footer p{color:#f0c9cd;margin:8px 0 0}
+@media (max-width:520px){.day span{min-width:100%}.bar{flex-direction:column;align-items:stretch}.send{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="val" aria-hidden="true"></div>
+  <svg class="cur l" viewBox="0 0 190 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="f" x1="0" y1="0" x2="48" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#4f0716"/><stop offset=".4" stop-color="#9a1830"/><stop offset=".6" stop-color="#c0334a"/><stop offset="1" stop-color="#4f0716"/></linearGradient></defs>
+    <path d="M0 0 H190 C160 170 118 360 84 480 C112 620 140 760 160 900 H0Z" fill="url(#f)"/>
+    <ellipse cx="80" cy="482" rx="44" ry="13" fill="#f2d3a6"/>
+  </svg>
+  <svg class="cur r" viewBox="0 0 190 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H190 C160 170 118 360 84 480 C112 620 140 760 160 900 H0Z" fill="url(#f)"/>
+    <ellipse cx="80" cy="482" rx="44" ry="13" fill="#f2d3a6"/>
+  </svg>
+  <div class="in">
+    <p class="k">Новогодний подарок</p>
+    <h1>Мама, с&nbsp;Новым годом!</h1>
+    <p class="lead">Мой подарок тебе — вечер в&nbsp;театре для тебя и&nbsp;того, кого захочешь позвать. Выбери спектакль и&nbsp;удобный день, а&nbsp;я&nbsp;пришлю тебе билеты.</p>
+    <a class="go" href="#shows">Выбрать спектакль</a>
+  </div>
+</header>
+
+<main id="shows">
+  <h2>Что посмотрим?</h2>
+  <p class="sub">Нажми на время под спектаклем, который нравится, а потом на кнопку «Отправить выбор Ксюше».</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="sig">Люблю тебя! Твоя дочь</div>
+  <p>Пусть новый год будет таким же красивым, как вечер в&nbsp;театре.</p>
+</footer>
+
+<div class="bar" id="bar" role="status" aria-live="polite">
+  <div class="w" id="pick"><b>Выбери время</b></div>
+  <button class="send" id="send" type="button">Отправить выбор Ксюше</button>
+</div>
+
+<script>
+{
+const SHOWS = [
+  {id: "esm", title: "«Эсмеральда»", by: "Кремлёвский балет", img: "esmeralda.jpg", rate: "9,4",
+   text: "Классический балет по роману Гюго «Собор Парижской Богоматери»: цыганка Эсмеральда, Квазимодо и капитан Феб. Живой симфонический оркестр и декорации старого Парижа. Зрители пишут, что финал трогает до слёз.",
+   place: "Кремлёвский дворец", addr: "вход через Кутафью башню, м. Александровский сад. Идёт 2 часа 45 минут с антрактом.",
+   link: "https://afisha.yandex.ru/moscow/ballet/esmeralda-teatr-kremlevskii-balet",
+   dates: [["2027-02-19", ["19:00"]]]},
+  {id: "dem", title: "«Закрой глаза и смотри»", by: "Демчог.Театр, режиссёр Вадим Демчог", img: "demchog.jpg", rate: "9,3",
+   text: "Театр перевоплощения: на сцене один актёр, и он по очереди становится Маяковским, Цветаевой, Дали, Есениным, Дженис Джоплин. Не пересказ биографий, а ощущение живого человека, в котором узнаёшь и себя.",
+   place: "Театриум на Серпуховке", addr: "ул. Павловская, 6, м. Серпуховская. Спектакль с антрактом, 18+.",
+   link: "https://afisha.yandex.ru/moscow/theatre_show/zakroi-glaza-i-smotri-teatr-arlekiniada",
+   dates: [["2027-01-18", ["19:00"]], ["2027-01-22", ["19:00"]], ["2027-02-02", ["19:00"]], ["2027-02-05", ["19:00"]], ["2027-02-15", ["19:00"]], ["2027-02-19", ["19:00"]]]},
+  {id: "fut", title: "«Мы из будущего»", by: "TODES, театр Аллы Духовой", img: "budushchee.jpg", rate: "9,3",
+   text: "Большое танцевальное шоу на 80 танцовщиков с премьерными номерами: от энергичной современной хореографии до лиричных номеров о чувствах. Зрители хвалят синхрон, костюмы и мурашки.",
+   place: "Театр Аллы Духовой TODES", addr: "просп. Мира, 95, стр. 1, м. Алексеевская.",
+   link: "https://afisha.yandex.ru/moscow/plastical_performance/todes-my-iz-budushchego",
+   dates: [["2027-01-04", ["16:00", "20:00"]], ["2027-01-06", ["16:00", "20:00"]], ["2027-01-09", ["14:00", "18:00"]]]},
+  {id: "pro", title: "«#Продолжение»", by: "TODES, театр Аллы Духовой", img: "prodolzhenie.jpg", rate: "9,1",
+   text: "Яркая программа в авторском стиле Аллы Духовой: смешные зарисовки сменяются страстными номерами, лирикой и народными мотивами.",
+   place: "Театр Аллы Духовой TODES", addr: "просп. Мира, 95, стр. 1, м. Алексеевская.",
+   link: "https://afisha.yandex.ru/moscow/show/prodolzhenie-todes",
+   dates: [["2027-01-03", ["16:00", "20:00"]], ["2027-01-08", ["16:00", "20:00"]], ["2027-01-29", ["20:00"]], ["2027-01-30", ["19:00"]]]}
+];
+const MON = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+const WD = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+const $ = s => document.querySelector(s);
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const label = s => { const d = parse(s); return `${d.getDate()} ${MON[d.getMonth()]}, ${WD[d.getDay()]}`; };
+const today = new Date(); today.setHours(0, 0, 0, 0);
+let pick = null;
+
+$("#grid").innerHTML = SHOWS.map(s => {
+  const left = s.dates.filter(([d]) => parse(d) >= today);
+  const days = left.length ? left.map(([d, times]) => `<div class="day"><span>${label(d)}</span>${times.map(t => `<button class="t" type="button" aria-pressed="false" data-show="${s.id}" data-date="${d}" data-time="${t}">${t}</button>`).join("")}</div>`).join("")
+    : `<p class="past">Все даты этого спектакля уже прошли.</p>`;
+  return `<article class="show" id="s-${s.id}">
+    <img src="${s.img}" alt="Афиша: ${s.title}" loading="lazy">
+    <div class="body">
+      <div class="top"><div><h3>${s.title}</h3><div class="by">${s.by}</div></div><div class="rate">${s.rate}<small>зрители</small></div></div>
+      <p>${s.text}</p>
+      <p class="place"><b>${s.place}</b>, ${s.addr}</p>
+      <div class="days">${days}</div>
+      <a class="more" href="${s.link}" target="_blank" rel="noopener">Подробнее и фото на Яндекс Афише</a>
+    </div></article>`;
+}).join("");
+
+function message() {
+  const s = SHOWS.find(x => x.id === pick.show);
+  return `Ксюша, я выбрала ${s.title} (${s.by}): ${label(pick.date)}, ${pick.time}. Спасибо за подарок!`;
+}
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest(".t"); if (!b) return;
+  const same = pick && pick.show === b.dataset.show && pick.date === b.dataset.date && pick.time === b.dataset.time;
+  document.querySelectorAll(".t[aria-pressed=true]").forEach(x => x.setAttribute("aria-pressed", "false"));
+  document.querySelectorAll(".show.on").forEach(x => x.classList.remove("on"));
+  if (same) { pick = null; $("#bar").classList.remove("up"); return; }
+  b.setAttribute("aria-pressed", "true");
+  pick = {show: b.dataset.show, date: b.dataset.date, time: b.dataset.time};
+  $("#s-" + pick.show).classList.add("on");
+  const s = SHOWS.find(x => x.id === pick.show);
+  $("#pick").innerHTML = `<b>${s.title}</b>${label(pick.date)}, ${pick.time} · ${s.place}`;
+  $("#send").textContent = "Отправить выбор Ксюше";
+  $("#bar").classList.add("up");
+});
+// Выбор приходит Ксюше письмом через FormSubmit (адрес почты скрыт кодом). Если не вышло — меню «Поделиться» или копирование.
+const ENDPOINT = "";
+async function notify(text) {
+  if (!ENDPOINT) return false;
+  const s = SHOWS.find(x => x.id === pick.show);
+  try {
+    const r = await fetch(ENDPOINT, {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({_subject: "Мама выбрала спектакль: " + s.title, "Спектакль": s.title + " (" + s.by + ")", "Когда": label(pick.date) + ", " + pick.time, "Где": s.place, "Сообщение": text, _template: "table", _captcha: "false"})});
+    const j = await r.json().catch(() => ({}));
+    return r.ok && String(j.success) === "true";
+  } catch (e) { return false; }
+}
+$("#send").addEventListener("click", async () => {
+  if (!pick) return;
+  const btn = $("#send"), text = message();
+  btn.disabled = true; btn.textContent = "Отправляю…";
+  const ok = await notify(text);
+  btn.disabled = false;
+  if (ok) { $("#pick").innerHTML = "<b>Готово!</b>Ксюша получила твой выбор. Если передумаешь, выбери другое время и отправь ещё раз."; btn.textContent = "Отправлено"; return; }
+  btn.textContent = "Отправить выбор Ксюше";
+  try { if (navigator.share) { await navigator.share({text}); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Скопировано: вставь в сообщение Ксюше"; }
+  catch (e) { $("#pick").innerHTML = "<b>Напиши Ксюше:</b>" + text; }
+});
+
+/* снег */
+const cv = $("#snow"), cx = cv.getContext("2d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 0, flakes = [], dpr = Math.min(devicePixelRatio || 1, 2);
+function size() {
+  W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.min(220, Math.round(W * H / 7000));
+  while (flakes.length < n) flakes.push(flake(true));
+  flakes.length = n;
+}
+function flake(anywhere) {
+  const r = Math.random() ** 2 * 2.8 + .8;
+  return {x: Math.random() * W, y: anywhere ? Math.random() * H : -10, r, v: .35 + r * .32 + Math.random() * .3, a: Math.random() * 6.28, s: .004 + Math.random() * .012, o: .45 + Math.random() * .5};
+}
+function tick() {
+  cx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    f.y += f.v; f.a += f.s; f.x += Math.sin(f.a) * .45;
+    if (f.y > H + 6) Object.assign(f, flake(false));
+    if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
+    cx.globalAlpha = f.o; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fillStyle = "#fff"; cx.fill();
+  }
+  cx.globalAlpha = 1;
+  if (!document.hidden) requestAnimationFrame(tick); else waiting = true;
+}
+let waiting = false;
+document.addEventListener("visibilitychange", () => { if (!document.hidden && waiting) { waiting = false; requestAnimationFrame(tick); } });
+if (!reduce) { size(); addEventListener("resize", size); requestAnimationFrame(tick); }
+}
+</script>
+</body>
+</html>
